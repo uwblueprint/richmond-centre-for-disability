@@ -169,6 +169,11 @@ const employees = [
     lastName: 'Qiu',
     email: 'tonyqiu+employee@uwblueprint.org',
   },
+  {
+    firstName: 'Gavin',
+    lastName: 'Xue',
+    email: 'gavinxue050705+employee@gmail.com',
+  },
 ];
 
 /**
