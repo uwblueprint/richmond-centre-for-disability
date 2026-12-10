@@ -140,11 +140,34 @@ yarn generate-graphql-types
 
 ## Deploy
 
-Deployment occurs automatically on push to the Main and Staging branches.
-[Railway](https://railway.app/) handles the continuous deployment of these branches.
+Heroku deploys automatically on every push: `staging` to the staging app and `main` to production.
 
 <!-- 1. Master Deploy: []()
 2. Staging Deploy: []() -->
+
+### Releasing
+
+`main` only moves forward to commits that are already on `staging`. That way production runs exactly
+what was checked on staging, and `main` never has commits that `staging` doesn't.
+
+1. Check the changes on the staging app.
+2. An admin fast-forwards `main` to `staging`:
+
+   ```bash
+   git fetch origin
+   git push origin origin/staging:main
+   ```
+
+   To release less, push an earlier `staging` commit instead of `origin/staging`. Git refuses the
+   push if it isn't a fast-forward. Don't add `--force`.
+
+3. Create a GitHub release with tag `vX.Y.Z` on `main` and generated release notes.
+
+Don't merge pull requests into `main` or cherry-pick onto it. Squash and rebase merges both create
+new commits that `staging` never gets. Hotfixes go into `staging` first and are released the same
+way. If `staging` has changes that aren't ready to go out, revert them on `staging` before
+releasing. On every push to `main`, the `branches` workflow fails if `main` has commits that
+`staging` doesn't.
 
 ## License
 

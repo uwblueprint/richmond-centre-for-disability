@@ -1,0 +1,24 @@
+name: branches
+
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    main-in-staging:
+        runs-on: ubuntu-22.04
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Check that staging has every commit on main
+              run: |
+                  if ! git merge-base --is-ancestor origin/main origin/staging; then
+                      echo "::error::main has commits that staging doesn't. Release by fast-forwarding main to a staging commit (see Deploy in README.md)."
+                      git log --oneline origin/staging..origin/main
+                      exit 1
+                  fi
