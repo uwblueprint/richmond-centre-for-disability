@@ -28,6 +28,7 @@ type Props<T extends TypeaheadModel> = Required<
   placeholder: string; // placeholder text
   onSelect: (selected: T | undefined) => void; // record selected item
   id?: string;
+  hasSearchText?: boolean;
   onInputChange?: (value: string) => void;
   error?: boolean;
   pagination?: {
@@ -52,6 +53,7 @@ export default function Typeahead<T extends TypeaheadModel>(props: Props<T>) {
     results,
     placeholder,
     onSelect,
+    hasSearchText,
     onInputChange,
     error,
     pagination,
@@ -105,10 +107,12 @@ export default function Typeahead<T extends TypeaheadModel>(props: Props<T>) {
         filterBy={filterBy}
         id={id}
         delay={300}
-        isLoading={isLoading}
+        isLoading={false} // The dropdown renders the loading indicator.
         useCache={false}
         paginate={false}
         minLength={1}
+        // A selected label can remain visible after the search text is cleared.
+        open={hasSearchText === false ? false : undefined}
         onSearch={onSearch}
         onInputChange={onInputChange}
         labelKey={labelKey}
