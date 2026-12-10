@@ -27,6 +27,7 @@ function searchReducer(state: SearchState, action: Action): SearchState {
 
 type PagedTypeahead<TOption> = {
   results: TOption[];
+  hasSearchText: boolean;
   isLoading: boolean;
   error: boolean;
   onInputChange: (value: string) => void;
@@ -45,7 +46,9 @@ export function usePagedTypeahead<TData, TVariables extends OperationVariables, 
   pageFrom: (data: TData) => { result: TOption[]; totalCount: number }
 ): PagedTypeahead<TOption> {
   const [state, dispatch] = useReducer(searchReducer, initialState);
-  const active = Boolean(state.search) && state.search === state.input.trim();
+  const searchText = state.input.trim();
+  const hasSearchText = Boolean(searchText);
+  const active = hasSearchText && state.search === searchText;
   const { data, loading, error } = useQuery<TData, TVariables>(query, {
     variables: variablesFor(state.search, state.offset),
     skip: !active,
@@ -58,7 +61,8 @@ export function usePagedTypeahead<TData, TVariables extends OperationVariables, 
   const onSearch = useCallback((value: string) => dispatch({ type: 'search', value }), []);
   return {
     results: page?.result || [],
-    isLoading: active && loading,
+    hasSearchText,
+    isLoading: hasSearchText && (!active || loading),
     error: active && Boolean(error),
     onInputChange,
     onSearch,
