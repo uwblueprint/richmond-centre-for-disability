@@ -27,7 +27,7 @@ export const applicationProcessingInvoiceResolver: FieldResolver<
   const DAY = 24 * 60 * 60 * 1000;
   const daysDifference =
     Math.floor(new Date().getTime() / DAY) - Math.floor(invoice.updatedAt.getTime() / DAY);
-  if (daysDifference > invoiceLinkDuration) {
+  if (daysDifference >= invoiceLinkDuration) {
     let signedUrl;
     try {
       signedUrl = getSignedUrlForS3(invoice.s3ObjectKey as string);
