@@ -159,6 +159,21 @@ const employees = [
     lastName: 'Kaistha',
     email: 'shriyakaistha+employee@uwblueprint.org',
   },
+  {
+    firstName: 'Colin',
+    lastName: 'Toft',
+    email: 'colintoft+employee@uwblueprint.org',
+  },
+  {
+    firstName: 'Tony',
+    lastName: 'Qiu',
+    email: 'tonyqiu+employee@uwblueprint.org',
+  },
+  {
+    firstName: 'Gavin',
+    lastName: 'Xue',
+    email: 'gavinxue050705+employee@gmail.com',
+  },
 ];
 
 /**
